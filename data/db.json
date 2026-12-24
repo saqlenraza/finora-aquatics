@@ -1,0 +1,424 @@
+{
+  "orders": [
+    {
+      "orderId": "ord_1a93eabb",
+      "orderNumber": "FA-1N4KZO",
+      "phone": "9876543210",
+      "name": "Ayesha Khan",
+      "address": "Flat 12, Ocean Heights, Baner Road",
+      "city": "Pune",
+      "pincode": "411001",
+      "zone": "express",
+      "slot": "Standard express (24–48 h air)",
+      "items": [
+        {
+          "productId": "guppy-pair",
+          "name": "Red Mosaic Big Ear Guppy — Pair (1M + 1F)",
+          "unit": "1 pair",
+          "qty": 2,
+          "unitPrice": 399
+        }
+      ],
+      "subtotal": 798,
+      "discount": 100,
+      "couponCode": "GUPPY100",
+      "packingFee": 149,
+      "shippingFee": 199,
+      "total": 1046,
+      "paymentMethod": "razorpay",
+      "paymentStatus": "paid (test)",
+      "orderStatus": "Delivered",
+      "dispatchDate": "Mon, 28 Dec",
+      "deliveryEta": "Tue, 29 Dec – Wed, 30 Dec",
+      "awb": null,
+      "trackingUrl": null,
+      "createdAt": "2026-12-24T14:12:00.708Z",
+      "deliveredAt": "2026-12-24T14:18:11.264Z",
+      "statusLog": [
+        {
+          "status": "Delivered",
+          "at": "2026-12-24T14:18:11.264Z",
+          "note": "Status updated by admin to Delivered"
+        },
+        {
+          "status": "Out for Delivery",
+          "at": "2026-12-24T14:18:06.005Z",
+          "note": "Status updated by admin to Out for Delivery"
+        },
+        {
+          "status": "Delivered",
+          "at": "2026-12-24T14:18:05.993Z",
+          "note": "Status updated by admin to Delivered"
+        },
+        {
+          "status": "Oxygen Packed",
+          "at": "2026-12-24T14:17:55.547Z",
+          "note": "Status updated by admin to Oxygen Packed"
+        },
+        {
+          "status": "Fasting",
+          "at": "2026-12-24T14:17:53.608Z",
+          "note": "Status updated by admin to Fasting"
+        },
+        {
+          "status": "Placed",
+          "at": "2026-12-24T14:12:00.708Z",
+          "note": "Order received · 1 line item(s) · stock reserved"
+        }
+      ],
+      "whatsappUpdates": [
+        {
+          "status": "DOA",
+          "at": "2026-12-24T14:18:16.210Z",
+          "note": "DOA claim approved — ₹798 credited to wallet"
+        },
+        {
+          "status": "Delivered",
+          "at": "2026-12-24T14:18:11.264Z",
+          "note": "Delivered! Float-and-release acclimation guide attached 🎉"
+        },
+        {
+          "status": "Out for Delivery",
+          "at": "2026-12-24T14:18:06.005Z",
+          "note": "Out for delivery — please be home to receive live fish 🛵"
+        },
+        {
+          "status": "Delivered",
+          "at": "2026-12-24T14:18:05.993Z",
+          "note": "Delivered! Float-and-release acclimation guide attached 🎉"
+        },
+        {
+          "status": "Oxygen Packed",
+          "at": "2026-12-24T14:17:55.547Z",
+          "note": "Packing photos: double-bagged with pure oxygen, boxed 📦"
+        },
+        {
+          "status": "Fasting",
+          "at": "2026-12-24T14:17:53.608Z",
+          "note": "Your fish are safely fasting before travel 🐟"
+        },
+        {
+          "status": "Placed",
+          "at": "2026-12-24T14:12:00.708Z",
+          "note": "Order confirmation + acclimation guide link sent to +91 98XXXXXX210"
+        }
+      ]
+    }
+  ],
+  "users": {
+    "9876543210": {
+      "phone": "9876543210",
+      "name": "Ayesha Khan",
+      "walletBalance": 798,
+      "addresses": [
+        {
+          "full_name": "Ayesha Khan",
+          "address_line": "Flat 12, Ocean Heights, Baner Road",
+          "city": "Pune",
+          "pincode": "411001",
+          "is_default": true
+        }
+      ],
+      "createdAt": "2026-12-24T14:12:00.708Z"
+    }
+  },
+  "doaClaims": [
+    {
+      "id": "doa_956aaab3",
+      "orderId": "ord_1a93eabb",
+      "phone": "9876543210",
+      "affectedItems": "1 fish from the Pair arrived dead, unboxing video attached",
+      "proofName": "unboxing.mp4",
+      "proofSize": 5242880,
+      "status": "approved",
+      "resolution": "wallet",
+      "creditAmount": 798,
+      "adminNotes": "Unboxing video verified — fish DOA confirmed",
+      "createdAt": "2026-12-24T14:18:11.370Z"
+    }
+  ],
+  "stockAlerts": [
+    {
+      "id": "alert_3a62ff7f",
+      "productId": "guppy-trio",
+      "contact": "9876543210",
+      "channel": "WhatsApp/Email",
+      "notified": true,
+      "createdAt": "2026-12-24T14:18:27.577Z",
+      "notifiedAt": "2026-12-24T14:18:27.658Z"
+    }
+  ],
+  "pincodeRequests": [],
+  "contactMessages": [
+    {
+      "id": "msg_12fe33f7",
+      "name": "Rahul Verma",
+      "email": "rahul@example.com",
+      "message": "Do you ship 20+ guppies for my office aquascape? Bulk pricing?",
+      "createdAt": "2026-12-24T14:18:33.973Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "guppy-single",
+      "slug": "red-mosaic-big-ear-guppy-single",
+      "name": "Red Mosaic Big Ear Guppy — Single Male",
+      "scientific": "Poecilia reticulata",
+      "category": "guppy",
+      "careLevel": "Beginner",
+      "temperament": "Peaceful",
+      "waterType": "Tropical",
+      "minTankL": 25,
+      "price": 249,
+      "unit": "1 fish",
+      "unitCount": 1,
+      "tank": "Min 25L · Peaceful",
+      "description": "Show-quality male with huge Dumbo-style blue fan pectoral fins, an iridescent blue-silver body and a blazing mosaic red tail. Hand-raised in clean, mineral-balanced water.",
+      "badge": "Showpiece",
+      "image": "/guppy.jpg",
+      "stockQty": 14,
+      "status": "live",
+      "quarantineReleaseDate": null,
+      "careSpecs": {
+        "ph": "6.8 – 7.8",
+        "temp": "22 – 28 °C",
+        "tankSize": "Min 25 L planted community",
+        "diet": "Micro pellets, flake, frozen bloodworms",
+        "lifespan": "2 – 3 years"
+      },
+      "compatibilityTags": [
+        "Peaceful community",
+        "Tropical water",
+        "Planted tank ready",
+        "Beginner friendly"
+      ],
+      "featured": true
+    },
+    {
+      "id": "guppy-pair",
+      "slug": "red-mosaic-big-ear-guppy-pair",
+      "name": "Red Mosaic Big Ear Guppy — Pair (1M + 1F)",
+      "scientific": "Poecilia reticulata",
+      "category": "guppy",
+      "careLevel": "Beginner",
+      "temperament": "Peaceful",
+      "waterType": "Tropical",
+      "minTankL": 25,
+      "price": 399,
+      "unit": "1 pair",
+      "unitCount": 2,
+      "tank": "Min 25L · Peaceful",
+      "description": "A proven male–female pair so you can enjoy the famous red-mosaic colours and even raise the next generation. Females arrive healthy, round-tailed and stress-free.",
+      "badge": "Breeder pair",
+      "image": "/guppy.jpg",
+      "stockQty": 8,
+      "status": "live",
+      "quarantineReleaseDate": null,
+      "careSpecs": {
+        "ph": "6.8 – 7.8",
+        "temp": "22 – 28 °C",
+        "tankSize": "Min 25 L planted community",
+        "diet": "Micro pellets, flake, frozen bloodworms",
+        "lifespan": "2 – 3 years"
+      },
+      "compatibilityTags": [
+        "Peaceful community",
+        "Tropical water",
+        "Planted tank ready",
+        "Beginner friendly"
+      ],
+      "featured": true
+    },
+    {
+      "id": "guppy-trio",
+      "slug": "red-mosaic-big-ear-guppy-trio",
+      "name": "Red Mosaic Big Ear Guppy — Breeding Trio (1M + 2F)",
+      "scientific": "Poecilia reticulata",
+      "category": "guppy",
+      "careLevel": "Beginner",
+      "temperament": "Peaceful",
+      "waterType": "Tropical",
+      "minTankL": 40,
+      "price": 549,
+      "unit": "1 trio",
+      "unitCount": 3,
+      "tank": "Min 40L · Planted",
+      "description": "The ideal starter colony: one prime male with two females in a planted tank. Expect fry within weeks when kept at 26 °C with regular micro-feedings.",
+      "badge": "Colony starter",
+      "image": "/guppy.jpg",
+      "stockQty": 4,
+      "status": "quarantine",
+      "quarantineReleaseDate": "2026-12-26",
+      "careSpecs": {
+        "ph": "6.8 – 7.8",
+        "temp": "22 – 28 °C",
+        "tankSize": "Min 25 L planted community",
+        "diet": "Micro pellets, flake, frozen bloodworms",
+        "lifespan": "2 – 3 years"
+      },
+      "compatibilityTags": [
+        "Peaceful community",
+        "Tropical water",
+        "Planted tank ready",
+        "Beginner friendly"
+      ],
+      "featured": true
+    },
+    {
+      "id": "guppy-school",
+      "slug": "red-mosaic-big-ear-guppy-school-6",
+      "name": "Red Mosaic Big Ear Guppy — School of 6",
+      "scientific": "Poecilia reticulata",
+      "category": "guppy",
+      "careLevel": "Beginner",
+      "temperament": "Peaceful",
+      "waterType": "Tropical",
+      "minTankL": 60,
+      "price": 1099,
+      "unit": "School of 6",
+      "unitCount": 6,
+      "tank": "Min 60L · Community",
+      "description": "Six mixed males and females (2M + 4F) that fill a 2-foot tank with constant colour and activity. Best value pack and the easiest way to start a thriving guppy aquarium.",
+      "badge": "Best value",
+      "image": "/guppy.jpg",
+      "stockQty": 6,
+      "status": "live",
+      "quarantineReleaseDate": null,
+      "careSpecs": {
+        "ph": "6.8 – 7.8",
+        "temp": "22 – 28 °C",
+        "tankSize": "Min 25 L planted community",
+        "diet": "Micro pellets, flake, frozen bloodworms",
+        "lifespan": "2 – 3 years"
+      },
+      "compatibilityTags": [
+        "Peaceful community",
+        "Tropical water",
+        "Planted tank ready",
+        "Beginner friendly"
+      ],
+      "featured": true
+    }
+  ],
+  "coupons": [
+    {
+      "code": "WELCOME10",
+      "discountType": "percent",
+      "value": 10,
+      "minOrderValue": 500,
+      "expiresAt": "2027-12-31",
+      "isActive": true
+    },
+    {
+      "code": "GUPPY100",
+      "discountType": "flat",
+      "value": 100,
+      "minOrderValue": 700,
+      "expiresAt": "2027-12-31",
+      "isActive": true
+    },
+    {
+      "code": "FINORA15",
+      "discountType": "percent",
+      "value": 15,
+      "minOrderValue": 1500,
+      "expiresAt": "2027-12-31",
+      "isActive": true
+    }
+  ],
+  "zones": {
+    "local": {
+      "label": "Zone A — Mumbai local (same-day / next-day)",
+      "ranges": [
+        {
+          "from": 400001,
+          "to": 400999
+        },
+        {
+          "from": 401101,
+          "to": 401109
+        },
+        {
+          "from": 421501,
+          "to": 421599
+        }
+      ],
+      "shippingFee": 79,
+      "packingFee": 99,
+      "estHours": 6,
+      "eta": "Same-day / next-day, time-slot delivery by local rider",
+      "isActive": true
+    },
+    "express": {
+      "label": "Zone B — Express pan-India (24–48 h air)",
+      "ranges": [
+        {
+          "from": 110001,
+          "to": 110999
+        },
+        {
+          "from": 160001,
+          "to": 160999
+        },
+        {
+          "from": 226001,
+          "to": 226999
+        },
+        {
+          "from": 302001,
+          "to": 302999
+        },
+        {
+          "from": 380001,
+          "to": 380999
+        },
+        {
+          "from": 395001,
+          "to": 395999
+        },
+        {
+          "from": 411001,
+          "to": 411999
+        },
+        {
+          "from": 422001,
+          "to": 422999
+        },
+        {
+          "from": 440001,
+          "to": 440999
+        },
+        {
+          "from": 452001,
+          "to": 452999
+        },
+        {
+          "from": 500001,
+          "to": 500999
+        },
+        {
+          "from": 560001,
+          "to": 560999
+        },
+        {
+          "from": 600001,
+          "to": 600999
+        },
+        {
+          "from": 682001,
+          "to": 682999
+        },
+        {
+          "from": 700001,
+          "to": 700999
+        }
+      ],
+      "shippingFee": 199,
+      "packingFee": 149,
+      "estHours": 36,
+      "eta": "24–48 h express air delivery (dispatch Mon–Wed only)",
+      "isActive": true
+    },
+    "blockedDates": []
+  }
+}
