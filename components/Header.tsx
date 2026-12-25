@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "./CartContext";
 
 const LINKS = [
@@ -32,19 +32,55 @@ export function FishLogo() {
 export default function Header() {
   const { count, openDrawer, bump } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const solid = pathname !== "/";
 
+  /* Home header is transparent over the hero; turn solid once the user scrolls
+   * so navigation + basket stay reachable on every page (UX audit fix). */
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /* Mobile sheet: lock body scroll and close on Escape (a11y). */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const classes = [
+    solid ? "solid" : "",
+    scrolled ? "scrolled" : "",
+  ].filter(Boolean).join(" ") || undefined;
+
   return (
-    <header className={solid ? "solid" : undefined}>
-      <nav className="nav wrap">
+    <header className={classes}>
+      <nav className="nav wrap" aria-label="Primary">
         <Link className="logo" href="/" aria-label="Finora Aquatics home" onClick={() => setMenuOpen(false)}>
           <FishLogo />
         </Link>
 
         <div className={`navlinks ${menuOpen ? "open" : ""}`} id="navlinks">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)}>{l.label}</Link>
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {l.label}
+            </Link>
           ))}
         </div>
 
@@ -57,7 +93,7 @@ export default function Header() {
             Mumbai · Pan-India
           </div>
 
-          <button className="cart-button" onClick={openDrawer} aria-label="Open tank basket">
+          <button className="cart-button" onClick={openDrawer} aria-label={`Open tank basket, ${count} item${count === 1 ? "" : "s"}`}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
               <path d="M5 7H19L21 22H3Z" />
               <path d="M8 9V6a4 4 0 0 1 8 0V9" />
@@ -68,8 +104,9 @@ export default function Header() {
 
           <button
             className="menu"
-            aria-label="Toggle navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
+            aria-controls="navlinks"
             onClick={() => setMenuOpen((v) => !v)}
           >
             {menuOpen ? "×" : "☰"}

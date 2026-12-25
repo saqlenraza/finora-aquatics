@@ -82,7 +82,7 @@ export default function CartDrawer() {
               {cartProducts.map((p) => (
                 <div className="cart-item" key={p.id}>
                   <div className="cart-thumb" style={{ background: "#dcefe9" }}>
-                    <Image src={p.image} alt={p.name} width={110} height={92} />
+                    <Image src={p.image} alt={p.name} width={110} height={92} sizes="92px" />
                   </div>
 
                   <div className="cart-info">

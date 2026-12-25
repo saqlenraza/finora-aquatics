@@ -72,6 +72,7 @@ export default function HeroSlider({ featured }: { featured: Product[] }) {
               alt={`${p.name} — live guppy`}
               width={400}
               height={366}
+              sizes="(max-width: 760px) 70vw, 30vw"
               className="fish-photo"
               priority
             />

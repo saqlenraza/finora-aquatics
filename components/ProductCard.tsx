@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Product } from "@/lib/data";
 import { money, WISH_KEY } from "@/lib/utils";
 import { useCart } from "./CartContext";
@@ -32,6 +32,15 @@ export default function ProductCard({ product, delay = 0 }: { product: Product; 
   const [hearted, setHearted] = useState(false);
   const live = product.status === "live" && product.stockQty > 0;
 
+  /* Wishlist hearts now restore their saved state on mount (UX audit fix —
+   * hearts used to reset on every page load). */
+  useEffect(() => {
+    try {
+      const list: string[] = JSON.parse(localStorage.getItem(WISH_KEY) || "[]");
+      setHearted(list.includes(product.id));
+    } catch { /* ignore */ }
+  }, [product.id]);
+
   return (
     <article className="product" style={{ animationDelay: `${delay * 0.07}s` }}>
       <Link href={`/fish/${product.slug}`} style={{ display: "contents" }}>
@@ -39,7 +48,13 @@ export default function ProductCard({ product, delay = 0 }: { product: Product; 
           <span className="badge">{product.badge}</span>
           <span className="care-pill">{product.tank}</span>
           {stockPill(product)}
-          <Image src={product.image} alt={`${product.name} — live aquarium guppy`} width={400} height={366} />
+          <Image
+            src={product.image}
+            alt={`${product.name} — live aquarium guppy`}
+            width={400}
+            height={366}
+            sizes="(max-width: 540px) 90vw, (max-width: 1000px) 45vw, 30vw"
+          />
         </div>
       </Link>
 
@@ -48,18 +63,14 @@ export default function ProductCard({ product, delay = 0 }: { product: Product; 
         aria-label={hearted ? "Remove from wishlist" : "Save to wishlist"}
         aria-pressed={hearted}
         onClick={(e) => { e.preventDefault(); setHearted(toggleWishlist(product.id)); }}
-        style={{
-          position: "absolute", top: 14, right: 14, zIndex: 2, width: 38, height: 38,
-          borderRadius: "50%", background: "#fffdf7", boxShadow: "0 4px 12px #082f3522",
-          fontSize: 17, color: hearted ? "#e11d48" : "var(--ocean)",
-        }}
       >
         {hearted ? "♥" : "♡"}
       </button>
 
       <div className="product-body">
         <div className="product-name">
-          <h3>{product.name}</h3>
+          {/* Stretched link: the whole card is clickable while Add/wishlist stay above */}
+          <h3><Link className="card-stretch" href={`/fish/${product.slug}`}>{product.name}</Link></h3>
           <small>{product.scientific}</small>
         </div>
 
@@ -76,7 +87,7 @@ export default function ProductCard({ product, delay = 0 }: { product: Product; 
               Add <span>＋</span>
             </button>
           ) : (
-            <Link className="add" href={`/fish/${product.slug}`} style={{ pointerEvents: "auto" }}>
+            <Link className="add" href={`/fish/${product.slug}`}>
               View <span>→</span>
             </Link>
           )}

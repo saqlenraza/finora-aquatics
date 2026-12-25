@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/data";
 import { money } from "@/lib/utils";
@@ -13,6 +13,21 @@ export default function ProductBuyBox({ product }: { product: Product }) {
   const [qty, setQty] = useState(1);
   const [alertContact, setAlertContact] = useState("");
   const [alertDone, setAlertDone] = useState(false);
+  const buyRowRef = useRef<HTMLDivElement>(null);
+  const [showBar, setShowBar] = useState(false);
+
+  /* Sticky mobile buy bar: appears only while the main buy box has scrolled
+   * out of view (mobile UX audit addition). */
+  useEffect(() => {
+    const el = buyRowRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setShowBar(!entry.isIntersecting),
+      { rootMargin: "-40px 0px 0px 0px" },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const live = product.status === "live" && product.stockQty > 0;
   const max = Math.min(99, product.stockQty || 99);
@@ -25,6 +40,11 @@ export default function ProductBuyBox({ product }: { product: Product }) {
       body: JSON.stringify({ productId: product.id, contact: alertContact.trim() }),
     });
     setAlertDone(true);
+  };
+
+  const addToBasket = () => {
+    for (let i = 0; i < qty; i++) add(product.id);
+    openDrawer();
   };
 
   if (!live) {
@@ -72,7 +92,7 @@ export default function ProductBuyBox({ product }: { product: Product }) {
 
   return (
     <div>
-      <div className="qty-row">
+      <div className="qty-row" ref={buyRowRef}>
         <div className="qty-box">
           <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">−</button>
           <span aria-live="polite">{qty}</span>
@@ -82,15 +102,22 @@ export default function ProductBuyBox({ product }: { product: Product }) {
       </div>
 
       <div className="hero-buttons" style={{ gap: 16 }}>
-        <button
-          className="btn"
-          onClick={() => { for (let i = 0; i < qty; i++) add(product.id); openDrawer(); }}
-        >
+        <button className="btn" onClick={addToBasket}>
           Add to tank basket · {money(product.price * qty)} <span>↗</span>
         </button>
         <Link className="text-link" href="/checkout" style={{ color: "var(--ocean)", borderBottomColor: "#082f3550" }}>
           Go to checkout <span>→</span>
         </Link>
+      </div>
+
+      <div className={`buybar ${showBar ? "show" : ""}`} inert={!showBar}>
+        <div className="buybar-info">
+          <b>{money(product.price * qty)}</b>
+          <small>{qty} × {product.unit}</small>
+        </div>
+        <button className="btn small dark" onClick={addToBasket}>
+          Add to basket <span>↗</span>
+        </button>
       </div>
     </div>
   );
