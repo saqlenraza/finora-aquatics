@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Shop Live Guppy Fish — Quarantined & Oxygen-Packed Delivery",
   description:
     "Browse Finora Aquatics' live Red Mosaic Big Ear guppies. Filter by care level, temperament, water type and availability. 7-day quarantined stock with live arrival guarantee.",
+  alternates: { canonical: "/shop" },
 };
 
 export default function ShopPage() {

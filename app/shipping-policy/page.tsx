@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Shipping Policy",
   description:
     "Finora Aquatics shipping policy: zones, dispatch calendar, packing fees, delivery slots and monsoon handling for live fish.",
+  alternates: { canonical: "/shipping-policy" },
 };
 
 export default function ShippingPolicyPage() {

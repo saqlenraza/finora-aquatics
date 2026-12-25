@@ -4,6 +4,7 @@ import LegalPage from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How Finora Aquatics stores and protects your data: phone numbers, addresses, order history, WhatsApp updates.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

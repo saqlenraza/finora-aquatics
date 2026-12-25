@@ -4,6 +4,7 @@ import LegalPage from "@/components/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Finora Aquatics terms of service: orders, live stock availability, payments, guarantees and responsible fish keeping.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

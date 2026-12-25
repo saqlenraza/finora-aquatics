@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/data";
+import { SITE } from "@/lib/config";
 
 type Params = { slug: string };
 
@@ -17,7 +18,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: g.title,
     description: g.excerpt,
-    openGraph: { images: [{ url: "/guppy.jpg" }] },
+    alternates: { canonical: `/guides/${slug}` },
+    openGraph: {
+      title: g.title,
+      description: g.excerpt,
+      type: "article",
+      images: [{ url: "/guppy.jpg", width: 400, height: 366, alt: g.title }],
+    },
   };
 }
 
@@ -26,8 +33,27 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) notFound();
 
+  /* Article structured data (SEO audit addition) */
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.title,
+    description: g.excerpt,
+    datePublished: g.date,
+    dateModified: g.date,
+    inLanguage: "en-IN",
+    image: `${SITE.url}/guppy.jpg`,
+    mainEntityOfPage: `${SITE.url}/guides/${g.slug}`,
+    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+  };
+
   return (
     <div className="page wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <div className="article">
         <div className="guide-meta mb-2">
           <span className="pill">{g.tag}</span>

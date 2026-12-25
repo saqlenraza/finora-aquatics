@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Refund & Cancellation Policy",
   description:
     "Finora Aquatics refunds and cancellations: DOA wallet credits, refunds to source, cancellation windows and live-fish return rules.",
+  alternates: { canonical: "/refund-policy" },
 };
 
 export default function RefundPolicyPage() {

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Care Guides — Acclimation, Cycling & Guppy Care",
   description:
     "Free, no-fluff aquarium guides from Finora Aquatics: float-and-release acclimation, nitrogen cycling, Big Ear guppy care and beginner tank shopping lists.",
+  alternates: { canonical: "/guides" },
 };
 
 export default function GuidesPage() {

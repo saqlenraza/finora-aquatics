@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Live Arrival Guarantee & DOA Policy",
   description:
     "100% live arrival guarantee: unboxing video rules, 4-hour claim window, instant wallet credit or refund. Finora Aquatics DOA policy explained.",
+  alternates: { canonical: "/live-arrival-guarantee" },
 };
 
 export default function LiveArrivalPage() {
