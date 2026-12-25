@@ -46,3 +46,7 @@ next-env.d.ts
 
 # local debug log
 dev.log
+
+# agent/session artifacts (never commit credentials or tool dumps)
+.gh-auth/
+tool-results/

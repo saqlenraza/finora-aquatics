@@ -5,7 +5,11 @@ export const SITE = {
   shortName: "finora",
   tagline: "Live Aquarium Fish Delivered",
   city: "Mumbai",
-  url: "https://finora-aquatics.example.com",
+  /** Canonical production origin. Override with NEXT_PUBLIC_SITE_URL env var
+   *  (used by metadataBase, sitemap, robots, canonical links and JSON-LD). */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://finora-aquatics-saqlain-8fda.vercel.app",
   /** Business WhatsApp number with country code, e.g. 919XXXXXXXXX.
    *  Empty string => order preview modal (copy message) instead of wa.me link. */
   whatsappNumber: "",
