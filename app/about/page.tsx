@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "About Us — Quarantine-First Fish Keeping",
   description:
     "Finora Aquatics is a Mumbai-based live aquarium fish studio. Meet our quarantine facility, our promise and the team behind every oxygen-packed order.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {

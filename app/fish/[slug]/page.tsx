@@ -22,7 +22,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: `${p.name} — ${money(p.price)} / ${p.unit}`,
     description: `${p.description} ${p.tank}. Live arrival guarantee, oxygen-packed express shipping across India.`,
-    openGraph: { images: [{ url: p.image }] },
+    alternates: { canonical: `/fish/${p.slug}` },
+    openGraph: {
+      title: `${p.name} — ${money(p.price)} / ${p.unit}`,
+      description: p.description,
+      type: "website",
+      images: [{ url: p.image, width: 400, height: 366, alt: `${p.name} — live aquarium guppy` }],
+    },
   };
 }
 
@@ -33,25 +39,50 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   const related = getProducts().filter((x) => x.id !== product.id).slice(0, 3);
 
-  /* Product JSON-LD (PRD: SEO requirement) */
+  /* Product + Breadcrumb JSON-LD (PRD: SEO requirement). Enriched per audit:
+   * sku, itemCondition, shippingDetails and full breadcrumb trail. */
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    image: [`${SITE.url}${product.image}`],
-    description: product.description,
-    brand: { "@type": "Brand", name: SITE.name },
-    category: "Live Aquarium Fish",
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "INR",
-      price: product.price,
-      availability:
-        product.status === "live" && product.stockQty > 0
-          ? "https://schema.org/InStock"
-          : "https://schema.org/PreOrder",
-      url: `${SITE.url}/fish/${product.slug}`,
-    },
+    "@graph": [
+      {
+        "@type": "Product",
+        name: product.name,
+        image: [`${SITE.url}${product.image}`],
+        description: product.description,
+        sku: product.id,
+        category: "Live Aquarium Fish",
+        brand: { "@type": "Brand", name: SITE.name },
+        itemCondition: "https://schema.org/NewCondition",
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "INR",
+          price: product.price,
+          availability:
+            product.status === "live" && product.stockQty > 0
+              ? "https://schema.org/InStock"
+              : "https://schema.org/PreOrder",
+          url: `${SITE.url}/fish/${product.slug}`,
+          itemCondition: "https://schema.org/NewCondition",
+          shippingDetails: {
+            "@type": "OfferShippingSpecification",
+            shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
+            deliveryTime: {
+              "@type": "ShippingDeliveryTime",
+              handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" },
+              transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 2, unitCode: "DAY" },
+            },
+          },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+          { "@type": "ListItem", position: 2, name: "Live fish", item: `${SITE.url}/shop` },
+          { "@type": "ListItem", position: 3, name: product.name, item: `${SITE.url}/fish/${product.slug}` },
+        ],
+      },
+    ],
   };
 
   return (

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Contact & Support",
   description:
     "Reach Finora Aquatics on WhatsApp for live fish support, bulk orders and pincode requests. Quarantine facility visits by appointment.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

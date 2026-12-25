@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
 import ShopSection from "@/components/ShopSection";
 import { getProducts } from "@/lib/db";
 import { REVIEWS } from "@/lib/data";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const MARQUEE = [
   "Quarantined stock", "Oxygenated packing", "Live arrival care",
